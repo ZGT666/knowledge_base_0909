@@ -1,0 +1,14 @@
+{
+    "python.terminal.useEnvFile": true,
+    "cSpell.words": [
+        "dotenv",
+        "Grandalf",
+        "LangChain",
+        "LangGraph",
+        "Milvus",
+        "MinerU",
+        "MinIO",
+        "PyMilvus",
+        "PyMongo"
+    ]
+}

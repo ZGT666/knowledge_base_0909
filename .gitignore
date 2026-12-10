@@ -1,1 +1,6 @@
 111
+.env
+.venv/
+.ruff_cache/
+__pycache__/
+debug.log

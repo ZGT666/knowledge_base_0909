@@ -3,6 +3,7 @@ import json
 from langgraph.constants import END
 from langgraph.graph import StateGraph
 
+from processor.import_processor.base import setup_logging
 from processor.import_processor.nodes.node_bge_embedding import NodeBGEEmbedding
 from processor.import_processor.nodes.node_document_split import NodeDocumentSplit
 from processor.import_processor.nodes.node_entry import NodeEntry

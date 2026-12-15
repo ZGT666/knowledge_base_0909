@@ -76,9 +76,7 @@ class BaseNode(ABC):
         except Exception as e:
             self.logger.error(f"{self.name} 执行失败: {e}")
             raise ImportProcessError(
-                message=str(e),
-                node_name=self.name,
-                cause=e
+                message=str(e), node_name=self.name, cause=e
             ) from e
 
     @abstractmethod
@@ -120,6 +118,6 @@ def setup_logging(level: int = logging.INFO):
     """
     logging.basicConfig(
         level=level,
-        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-        datefmt='%Y-%m-%d %H:%M:%S'
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
     )

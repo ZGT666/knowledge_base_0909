@@ -8,7 +8,9 @@ from processor.import_processor.nodes.node_bge_embedding import NodeBGEEmbedding
 from processor.import_processor.nodes.node_document_split import NodeDocumentSplit
 from processor.import_processor.nodes.node_entry import NodeEntry
 from processor.import_processor.nodes.node_import_milvus import NodeImportMilvus
-from processor.import_processor.nodes.node_item_name_recognition import NodeItemNameRecognition
+from processor.import_processor.nodes.node_item_name_recognition import (
+    NodeItemNameRecognition,
+)
 from processor.import_processor.nodes.node_md_img import NodeMDImg
 from processor.import_processor.nodes.node_pdf_to_md import NodePDFToMD
 from processor.import_processor.state import ImportGraphState
@@ -69,11 +71,11 @@ class KBImportWorkflow:
             "node_entry",
             self.route_after_entry,
             {
-                #key：路由函数的返回值，value:节点的名字
+                # key：路由函数的返回值，value:节点的名字
                 "node_md_img": "node_md_img",
                 "node_pdf_to_md": "node_pdf_to_md",
-                END: END
-            }
+                END: END,
+            },
         )
 
         # 5. 注册顺序边
@@ -101,14 +103,13 @@ class KBImportWorkflow:
 
 
 if __name__ == "__main__":
-    
-    #启用日志
+    # 启用日志
     setup_logging()
-    
+
     # 定义初始状态
     init_state = {"import_file_path": r"D:\doc\hak180产品安全手册.pdf"}
     workflow = KBImportWorkflow()
-    
+
     # 方式1：实例化后使用（推荐方式，可复用）
     for event in workflow.run(init_state, stream=True):
         print(f"state: {event}")
@@ -116,6 +117,6 @@ if __name__ == "__main__":
     # 方式2：非流式执行
     final_state = workflow.run(init_state, stream=False)
     print(json.dumps(final_state, ensure_ascii=False, indent=4))
-    
+
     # 打印编译后的图结构
     workflow.graph.get_graph().print_ascii()

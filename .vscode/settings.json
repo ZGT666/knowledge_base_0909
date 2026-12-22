@@ -2,5 +2,10 @@
     "terminal.integrated.env.windows": {
         "PYTHONPATH": "${workspaceFolder};${env:PYTHONPATH}"
     },
-    "python.terminal.useEnvFile": true
+    "python.terminal.useEnvFile": true,
+    "github.copilot.chat.commitMessageGeneration.instructions": [
+        {
+            "text": "使用简体中文生成Git提交信息，遵循Conventional Commits规范，简明扼要地描述本次修改。"
+        }
+    ]
 }
